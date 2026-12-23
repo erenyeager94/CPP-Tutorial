@@ -1,43 +1,21 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
-#include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
-#include <set>
-
-#include <stack>
-
-#include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
-#include <utility>
-
 using namespace std;
 
 // Topic: Encapsulation
-
+// Purpose: Demonstrate encapsulation in a small standalone C++ example.
+// Concepts: classes, objects, encapsulation, abstraction and access control.
 class BankAccount {
     double balance = 0;
-    public:bool deposit(double x) {
-        if(x <= 0)return false;
+
+  public:
+    bool deposit(double x) {
+        if (x <= 0)
+            return false;
         balance += x;
         return true;
     }
-    double getBalance()const {
+    double getBalance() const {
         return balance;
     }
 };

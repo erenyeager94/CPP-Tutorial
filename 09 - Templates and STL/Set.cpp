@@ -1,39 +1,14 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
-#include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
 #include <set>
-
-#include <stack>
-
-#include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
-#include <utility>
-
 using namespace std;
 
 // Topic: Set
-
+// Purpose: Demonstrate set in a small standalone C++ example.
+// Concepts: templates, iterators and standard library containers.
 int main() {
-    set < int > values {
-        4, 2, 4, 1, 3
-    };
-    for(int x:values)cout << x << ' ';
+    set<int> values{4, 2, 4, 1, 3};
+    for (int x : values)
+        cout << x << ' ';
     cout << '\n';
 }

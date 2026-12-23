@@ -1,41 +1,18 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
-#include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
-#include <set>
-
-#include <stack>
-
 #include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
-#include <utility>
-
+#include <string>
 using namespace std;
 
 // Topic: Queue
-
+// Purpose: Demonstrate queue in a small standalone C++ example.
+// Concepts: templates, iterators and standard library containers.
 int main() {
-    queue < string > q;
+    queue<string> q;
     q.push("Read");
     q.push("Practice");
     q.push("Review");
-    while(!q.empty()) {
+    while (!q.empty()) {
         cout << q.front() << '\n';
         q.pop();
     }

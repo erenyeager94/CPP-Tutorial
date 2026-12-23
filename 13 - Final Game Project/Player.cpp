@@ -1,44 +1,23 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
 #include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
-#include <set>
-
-#include <stack>
-
-#include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
 #include <utility>
-
 using namespace std;
 
 // Topic: Player
-
+// Purpose: Demonstrate player in a small standalone C++ example.
+// Concepts: classes, objects, functions, conditions and project structure.
 class Player {
     string name;
     int score = 0;
-    public:Player(string n):name(std::move(n)) {
-    }
+
+  public:
+    Player(string n) : name(std::move(n)) {}
     void addPoints(int n) {
-        if(n > 0)score += n;
+        if (n > 0)
+            score += n;
     }
-    void show()const {
+    void show() const {
         cout << name << " score: " << score << '\n';
     }
 };

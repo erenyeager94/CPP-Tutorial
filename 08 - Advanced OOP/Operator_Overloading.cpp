@@ -1,43 +1,16 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
-#include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
-#include <set>
-
-#include <stack>
-
-#include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
-#include <utility>
-
 using namespace std;
 
 // Topic: Operator Overloading
-
+// Purpose: Demonstrate operator overloading in a small standalone C++ example.
+// Concepts: constructors, destructors, inheritance, polymorphism and operator overloading.
 class Point {
-    public:int x, y;
-    Point(int a, int b):x(a), y(b) {
-    }
-    Point operator + (const Point&p)const {
-        return {
-            x + p.x, y + p.y
-        };
+  public:
+    int x, y;
+    Point(int a, int b) : x(a), y(b) {}
+    Point operator+(const Point &p) const {
+        return {x + p.x, y + p.y};
     }
 };
 int main() {

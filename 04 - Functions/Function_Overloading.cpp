@@ -1,35 +1,10 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
-#include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
-#include <set>
-
-#include <stack>
-
-#include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
-#include <utility>
-
 using namespace std;
 
 // Topic: Function Overloading
-
+// Purpose: Demonstrate function overloading in a small standalone C++ example.
+// Concepts: function declarations, parameters, return values, overloading, scope and recursion.
 int add(int a, int b) {
     return a + b;
 }

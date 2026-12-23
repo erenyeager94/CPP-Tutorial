@@ -1,35 +1,10 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
-#include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
-#include <set>
-
-#include <stack>
-
-#include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
-#include <utility>
-
 using namespace std;
 
 // Topic: Constants
-
+// Purpose: Demonstrate constants in a small standalone C++ example.
+// Concepts: headers, comments, constants, variables, data types, input and output.
 int main() {
     const double PI = 3.141592653589793;
     const int DAYS = 7;

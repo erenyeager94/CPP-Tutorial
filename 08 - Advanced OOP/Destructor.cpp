@@ -1,37 +1,13 @@
 // C++17 standalone learning example. Compile this file individually.
-
 #include <iostream>
-
-#include <string>
-
-#include <vector>
-
-#include <algorithm>
-
-#include <map>
-
-#include <set>
-
-#include <stack>
-
-#include <queue>
-
-#include <fstream>
-
-#include <memory>
-
-#include <random>
-
-#include <stdexcept>
-
-#include <utility>
-
 using namespace std;
 
 // Topic: Destructor
-
+// Purpose: Demonstrate destructor in a small standalone C++ example.
+// Concepts: constructors, destructors, inheritance, polymorphism and operator overloading.
 class Demo {
-    public:Demo() {
+  public:
+    Demo() {
         cout << "Object created\n";
     }
     ~Demo() {
