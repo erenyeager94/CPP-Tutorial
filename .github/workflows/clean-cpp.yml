@@ -1,0 +1,107 @@
+name: Clean and verify C++ examples
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install C++ tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format clang-tidy g++
+
+      - name: Restore original examples before applying a real formatter
+        run: |
+          git checkout dcd2121b7e5e73bc56b2abeb5c2a1787f06d5018 -- '*.cpp'
+
+      - name: Add purpose and concept notes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          concepts = {
+              "01 - C++ Fundamentals": "headers, comments, constants, variables, data types, input and output",
+              "02 - Operators and Conditions": "operators, expressions, Boolean logic, if-else and switch",
+              "03 - Loops and Patterns": "for, while, do-while and nested loops",
+              "04 - Functions": "function declarations, parameters, return values, overloading, scope and recursion",
+              "05 - Arrays and Strings": "arrays, indexing, searching, sorting and string operations",
+              "06 - Pointers and Memory": "pointers, references, dynamic memory and memory management",
+              "07 - OOP Fundamentals": "classes, objects, encapsulation, abstraction and access control",
+              "08 - Advanced OOP": "constructors, destructors, inheritance, polymorphism and operator overloading",
+              "09 - Templates and STL": "templates, iterators and standard library containers",
+              "10 - File and Exception Handling": "file streams, exceptions, try, throw and catch",
+              "11 - DSA and Algorithms": "data structures, searching, sorting, linked lists, stacks, queues and trees",
+              "12 - Mini Projects": "problem solving, input validation and combining C++ concepts",
+              "13 - Final Game Project": "classes, objects, functions, conditions and project structure",
+          }
+
+          for path in Path(".").rglob("*.cpp"):
+              text = path.read_text(encoding="utf-8")
+              folder = path.parent.name
+              topic = re.search(r"^// Topic: (.+)$", text, re.M)
+              topic_name = topic.group(1) if topic else path.stem.replace("_", " ")
+              purpose = f"// Purpose: Demonstrate {topic_name.lower()} in a small standalone C++ example."
+              concept = f"// Concepts: {concepts.get(folder, 'C++ fundamentals and problem solving')}."
+              if "// Purpose:" not in text:
+                  if topic:
+                      pos = topic.end()
+                      text = text[:pos] + "\n" + purpose + "\n" + concept + text[pos:]
+                  else:
+                      text = purpose + "\n" + concept + "\n" + text
+              path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Remove unused headers and add required headers
+        run: |
+          find . -name '*.cpp' -print0 | while IFS= read -r -d '' file; do
+            clang-tidy "$file" --checks='-*,misc-include-cleaner' --fix -- -std=c++17
+          done
+
+      - name: Format all examples
+        run: |
+          cat > .clang-format <<'EOF'
+          BasedOnStyle: LLVM
+          IndentWidth: 4
+          ColumnLimit: 100
+          BreakBeforeBraces: Attach
+          AllowShortFunctionsOnASingleLine: Empty
+          AllowShortIfStatementsOnASingleLine: Never
+          AllowShortLoopsOnASingleLine: false
+          SortIncludes: true
+          EOF
+          find . -name '*.cpp' -print0 | xargs -0 clang-format -i
+
+      - name: Compile every example separately
+        run: |
+          set -e
+          count=0
+          while IFS= read -r -d '' file; do
+            echo "Checking: $file"
+            g++ -std=c++17 -Wall -Wextra -pedantic -fsyntax-only "$file"
+            count=$((count + 1))
+          done < <(find . -name '*.cpp' -print0)
+          echo "Successfully checked $count C++ files."
+
+      - name: Commit cleaned examples
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.cpp' .clang-format
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Clean headers, document, format and verify C++ examples"
+            git push
+          fi
